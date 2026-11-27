@@ -4,7 +4,29 @@ from tools import tools, handle_tool_calls
 from styles import CSS, JS, EXAMPLES
 from dotenv import load_dotenv
 import gradio as gr
+
 import os
+
+if __name__ == "__main__":
+    port = int(os.environ.get("PORT", 10000))
+
+    print(f"Starting Gradio on port {port}", flush=True)
+
+    app = gr.ChatInterface(
+        chat,
+        examples=EXAMPLES,
+        cache_examples=False,
+        title="Digital Twin",
+        description="Talk to my AI twin about my career",
+        chatbot=gr.Chatbot(show_label=False),
+    )
+
+    app.launch(
+        server_name="0.0.0.0",
+        server_port=port,
+        share=False,
+        show_error=True
+    )
 
 load_dotenv(override=True)
 
