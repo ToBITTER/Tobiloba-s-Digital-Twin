@@ -27,18 +27,7 @@ def chat(message, history):
         response = openai.chat.completions.create(model=MODEL_NAME, messages=messages, tools=tools)
     return response.choices[0].message.content
 
-
-if __name__ == "__main__":
-    gr.ChatInterface(
-        chat,
-        examples=EXAMPLES,
-        cache_examples=False,
-        title="Digital Twin",
-        description="Talk to my AI twin about my career",
-        chatbot=gr.Chatbot(show_label=False),
-    ).launch(css=CSS, js=JS, theme=gr.themes.Base())
-
-    import os
+import os
 
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 10000))
@@ -58,6 +47,8 @@ if __name__ == "__main__":
         server_name="0.0.0.0",
         server_port=port,
         share=False,
-        show_error=True
+        show_error=True,
+        css=CSS,
+        js=JS,
+        theme=gr.themes.Base()
     )
-
